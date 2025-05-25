@@ -1,18 +1,14 @@
 import os
 import requests
-from mcp.server.fastmcp import FastMCP
+from dotenv import load_dotenv
+from fastmcp import FastMCP
+
+
+load_dotenv("kanka.env")
+api_key = os.getenv("KANKA_API_KEY")
+KANKA_API_URL = os.getenv("KANKA_API_URL", "https://api.kanka.io/1.0/campaigns")
 
 mcp = FastMCP("kanka")
-
-def get_api_key():
-    api_key = os.getenv("KANKA_API_KEY")
-    if not api_key:
-        raise EnvironmentError("KANKA_API_KEY environment variable not set.")
-    return api_key
-
-api_key = get_api_key()
-
-KANKA_API_URL = "https://api.kanka.io/1.0/campaigns"
 
 def get_headers():
     return {
@@ -693,9 +689,13 @@ def delete_journal(campaign_id: int, journal_id: int):
     response.raise_for_status()
     return {"success": False, "error": response.text}
 
-def main_mcp():
-    mcp.run(transport="stdio")
 
 if __name__ == "__main__":
-    main_mcp()
+    mcp.run(
+        transport="sse",
+        host="127.0.0.1",
+        port=9000,
+        log_level="info",
+        path="/kanka",
+    )
 

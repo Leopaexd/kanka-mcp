@@ -5,6 +5,7 @@ description = "A MCP Server interacting with Kanka Campaigns"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "fastmcp>=2.5.1",
     "mcp[cli]>=1.6.0",
     "requests>=2.32.3",
 ]
